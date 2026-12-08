@@ -1,0 +1,467 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fc;
+    color: #172554;
+    line-height: 1.7;
+}
+
+/* NAVIGATION BAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0b1736;
+    color: white;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav .nav-links a:hover,
+nav .nav-links a.active {
+    color: #60a5fa;
+}
+
+/* HOME HERO SECTION */
+
+.hero {
+    min-height: 580px;
+    padding: 75px 8%;
+    background: linear-gradient(120deg, #0b1736, #174b88);
+    color: white;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero h1 {
+    font-size: 46px;
+    max-width: 700px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+/* EXPLORE PROJECT BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 13px 27px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* HOME PAGE IMAGE */
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* OTHER PAGE HEADERS */
+
+.page-header {
+    background: linear-gradient(120deg, #0b1736, #174b88);
+    color: white;
+    text-align: center;
+    padding: 85px 10%;
+}
+
+.page-header h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.page-header p {
+    color: #dbeafe;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 70px 10%;
+}
+
+.section-title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #64748b;
+    text-align: center;
+    margin: 0 auto 40px;
+    max-width: 800px;
+}
+
+.content-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0000000c;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 22px;
+}
+
+.content-box h3 {
+    color: #1d4ed8;
+    margin-bottom: 12px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0000000c;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* WORKFLOW */
+
+.workflow {
+    background: #eaf1ff;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px #0000000c;
+}
+
+.step span {
+    display: block;
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* TEAM */
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1736;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    nav {
+        flex-direction: column;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image img {
+        max-width: 450px;
+    }
+
+    .cards,
+    .steps,
+    .team {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 550px) {
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-image img {
+        max-width: 100%;
+    }
+
+    .cards,
+    .steps,
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 50px 7%;
+    }
+}
+
+/* FULL WEBSITE BACKGROUND IMAGE */
+
+body {
+    background-image:
+        linear-gradient(
+            rgba(5, 15, 40, 0.65),
+            rgba(5, 15, 40, 0.75)
+        ),
+        url("devops-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: white;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: rgba(5, 15, 40, 0.65);
+    backdrop-filter: blur(10px);
+}
+
+/* HOME HERO */
+
+.hero {
+    background: transparent;
+    min-height: 580px;
+    color: white;
+}
+
+/* OTHER PAGE HEADERS */
+
+.page-header {
+    background: transparent;
+    color: white;
+}
+
+/* PAGE SECTIONS */
+
+section {
+    background: transparent;
+}
+
+/* WORKFLOW SECTION */
+
+.workflow {
+    background: transparent;
+}
+
+/* CONTENT BOXES */
+
+.content-box,
+.card,
+.step {
+    background: rgba(255, 255, 255, 0.90);
+    color: #172554;
+    backdrop-filter: blur(8px);
+}
+
+/* FOOTER */
+
+footer {
+    background: rgba(5, 15, 40, 0.80);
+    color: white;
+}
+
+/* Remove background image from entire website */
+
+body {
+    background-image: none;
+    background-color: #f5f7fc;
+    color: #172554;
+}
+
+/* Keep navigation bar separate */
+
+nav {
+    background: #0b1736;
+}
+
+/* Image only in the Home hero section */
+
+.hero {
+    min-height: 580px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    background-color: #0b1736;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            #0b1736 0%,
+            rgba(11, 23, 54, 0.85) 40%,
+            rgba(11, 23, 54, 0.15) 100%
+        ),
+        url("devops-hero.png");
+
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, right center;
+    background-size: cover, 200% 100%;
+
+    color: white;
+}
+
+/* Hero text */
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    color: white;
+}
+
+.hero p {
+    color: #dbeafe;
+}
+
+/* Other pages */
+
+.page-header {
+    background: linear-gradient(120deg, #0b1736, #174b88);
+}
+
+section {
+    background: transparent;
+}
+
+footer {
+    background: #0b1736;
+    color: white;
+}
+

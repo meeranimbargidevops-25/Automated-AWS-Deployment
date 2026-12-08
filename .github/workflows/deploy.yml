@@ -7,6 +7,12 @@ on:
       - main
     paths:
       - 'index.html'
+      - 'about.html'
+      - 'technologies.html'
+      - 'workflow.html'
+      - 'contact.html'
+      - 'style.css'
+      - 'devops-hero.png'
       - '.github/workflows/deploy.yml'
 
   workflow_dispatch:
@@ -23,10 +29,16 @@ jobs:
       - name: Get project code
         uses: actions/checkout@v4
 
-      - name: Check website file
+      - name: Check website files
         run: |
           test -f index.html
-          echo "Website file found!"
+          test -f about.html
+          test -f technologies.html
+          test -f workflow.html
+          test -f contact.html
+          test -f style.css
+          test -f devops-hero.png
+          echo "All website files found!"
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -35,11 +47,44 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Deploy website to EC2 using SSM
+        shell: bash
         run: |
+          REMOTE_SCRIPT=$(cat <<'REMOTE'
+          set -e
+
+          BASE_URL="https://raw.githubusercontent.com/meeranimbargidevops-25/Automated-AWS-Deployment/main"
+          BACKUP_DIR="/var/backups/devops"
+          WEB_DIR="/var/www/html"
+          TEMP_DIR="/tmp/devops-site"
+
+          FILES="index.html about.html technologies.html workflow.html contact.html style.css devops-hero.png"
+
+          sudo mkdir -p "$BACKUP_DIR" "$WEB_DIR"
+          mkdir -p "$TEMP_DIR"
+
+          for file in $FILES; do
+            curl -fsSL "$BASE_URL/$file" -o "$TEMP_DIR/$file"
+
+            if [ -f "$WEB_DIR/$file" ]; then
+              sudo cp "$WEB_DIR/$file" "$BACKUP_DIR/$file.previous"
+            fi
+
+            sudo install -o root -g root -m 644 "$TEMP_DIR/$file" "$WEB_DIR/$file"
+          done
+
+          sudo systemctl reload apache2
+          rm -rf "$TEMP_DIR"
+
+          echo "All website files deployed successfully!"
+          REMOTE
+          )
+
+          PARAMETERS=$(jq -n --arg script "$REMOTE_SCRIPT" '{commands: [$script]}')
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "${{ vars.EC2_INSTANCE_ID }}" \
             --document-name "AWS-RunShellScript" \
-            --parameters 'commands=["set -e","sudo mkdir -p /var/backups/devops","if [ -f /var/www/html/index.html ]; then sudo cp /var/www/html/index.html /var/backups/devops/index.html.previous; fi","curl -fsSL https://raw.githubusercontent.com/meeranimbargidevops-25/Automated-AWS-Deployment/main/index.html -o /tmp/index.html","sudo install -o root -g root -m 644 /tmp/index.html /var/www/html/index.html","sudo systemctl reload apache2"]' \
+            --parameters "$PARAMETERS" \
             --query "Command.CommandId" \
             --output text)
 
