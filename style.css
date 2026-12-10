@@ -465,3 +465,142 @@ footer {
     color: white;
 }
 
+/* DEVOPS TOOLKIT */
+
+.tools-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.tools-container h1 {
+    text-align: center;
+    font-size: 36px;
+}
+
+.tools-container > p {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tool-card {
+    background: #ffffff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.tool-card h2 {
+    color: #0756a5;
+}
+
+.tool-card textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+.tool-card select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.tool-card button {
+    background: #0756a5;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+
+.tool-card button:hover {
+    background: #003b75;
+}
+
+.tool-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ===== DEVOPS TOOLKIT PAGE ===== */
+
+.tools-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.tools-container h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #0756a5;
+}
+
+.tools-container > p {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 17px;
+}
+
+.tool-card {
+    background: #ffffff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+    border-left: 5px solid #0756a5;
+}
+
+.tool-card h2 {
+    color: #0756a5;
+    margin-bottom: 12px;
+}
+
+.tool-card textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+.tool-card select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.tool-card button {
+    background: #0756a5;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+
+.tool-card button:hover {
+    background: #003b75;
+}
+
+.tool-card pre {
+    background: #f2f5f9;
+    padding: 15px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+

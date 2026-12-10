@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">DevOps Project 🚀</a>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="workflow.html">Workflow</a>
+            <a href="tools.html">DevOps Tools</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="tools-container">
+
+        <h1>DevOps Toolkit</h1>
+        <p>Useful tools for developers and DevOps engineers.</p>
+
+        <div class="tool-card">
+            <h2>1. JSON Formatter & Validator</h2>
+            <p>Enter JSON data to validate and format it.</p>
+
+            <textarea id="jsonInput" placeholder="Enter JSON here..."></textarea>
+
+            <button onclick="formatJSON()">Format JSON</button>
+            <button onclick="clearJSON()">Clear</button>
+
+            <p id="jsonMessage"></p>
+            <pre id="jsonOutput"></pre>
+        </div>
+
+        <div class="tool-card">
+            <h2>2. Linux Command Helper</h2>
+            <p>Select a command to understand its purpose.</p>
+
+            <select id="linuxCommand" onchange="showLinuxCommand()">
+                <option value="">Select a command</option>
+                <option value="ls">ls</option>
+                <option value="pwd">pwd</option>
+                <option value="mkdir">mkdir</option>
+                <option value="cd">cd</option>
+                <option value="chmod">chmod</option>
+                <option value="sudo">sudo</option>
+                <option value="systemctl">systemctl</option>
+                <option value="apt">apt</option>
+            </select>
+
+            <p id="linuxDescription">Command explanation will appear here.</p>
+            <button onclick="copyLinuxCommand()">Copy Command</button>
+        </div>
+
+        <div class="tool-card">
+            <h2>3. Terraform Command Helper</h2>
+            <p>Select a Terraform command to learn its use.</p>
+
+            <select id="terraformCommand" onchange="showTerraformCommand()">
+                <option value="">Select a command</option>
+                <option value="terraform init">terraform init</option>
+                <option value="terraform validate">terraform validate</option>
+                <option value="terraform plan">terraform plan</option>
+                <option value="terraform apply">terraform apply</option>
+                <option value="terraform destroy">terraform destroy</option>
+                <option value="terraform output">terraform output</option>
+            </select>
+
+            <p id="terraformDescription">Command explanation will appear here.</p>
+            <button onclick="copyTerraformCommand()">Copy Command</button>
+        </div>
+
+   
+
+<!-- 4. CIDR SUBNET CALCULATOR -->
+
+<div class="tool-card">
+    <h2>4. CIDR / Subnet Calculator</h2>
+
+    <p>Calculate network details using an IPv4 address and prefix.</p>
+
+    <input
+        type="text"
+        id="cidrInput"
+        placeholder="Example: 192.168.1.0/24"
+    >
+
+    <button onclick="calculateCIDR()">Calculate Subnet</button>
+    <button onclick="clearCIDR()">Clear</button>
+
+    <p id="cidrMessage"></p>
+    <pre id="cidrOutput"></pre>
+</div>
+
+<!-- 5. GIT AND GITHUB COMMAND HELPER -->
+
+<div class="tool-card">
+    <h2>5. Git & GitHub Command Helper</h2>
+    <p>Select a Git command to understand and copy it.</p>
+
+    <select id="gitCommand" onchange="showGitCommand()">
+        <option value="">Select a Git command</option>
+        <option value="git init">git init</option>
+        <option value="git clone">git clone</option>
+        <option value="git status">git status</option>
+        <option value="git add .">git add .</option>
+        <option value="git commit -m">git commit -m</option>
+        <option value="git push origin main">git push origin main</option>
+        <option value="git pull origin main">git pull origin main</option>
+        <option value="git log">git log</option>
+    </select>
+
+    <p id="gitDescription">
+        Command explanation will appear here.
+    </p>
+
+    <button onclick="copyGitCommand()">Copy Command</button>
+</div>
+
+
+
+<!-- 6. DEVOPS DEPLOYMENT CHECKLIST -->
+
+<div class="tool-card">
+    <h2>6. DevOps Deployment Checklist</h2>
+    <p>Track important steps before deploying your application.</p>
+
+    <div class="deployment-checklist">
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Check project files
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Validate Terraform configuration
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Check AWS credentials and permissions
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Verify EC2 instance status
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Check website files
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Run GitHub Actions workflow
+        </label>
+
+        <label>
+            <input type="checkbox" onchange="updateProgress()">
+            Verify deployed website
+        </label>
+    </div>
+
+    <h3>Deployment Progress</h3>
+
+    <progress id="deploymentProgress" value="0" max="7"></progress>
+
+    <p id="progressText">0 of 7 tasks completed</p>
+</div>
+
+<!-- 7. DEPLOYMENT HISTORY DASHBOARD -->
+
+
+<!-- 7. AUTOMATIC DEPLOYMENT HISTORY -->
+
+<div class="tool-card">
+    <h2>7. Live Deployment History</h2>
+    <p>View actual deployment records from GitHub Actions.</p>
+
+    <button onclick="loadDeployments()">Refresh Deployments</button>
+
+    <div class="deployment-stats">
+        <h3>Deployment Statistics</h3>
+        <p id="totalDeployments">Total Deployments: Loading...</p>
+        <p id="successfulDeployments">Successful: -</p>
+        <p id="failedDeployments">Failed: -</p>
+    </div>
+
+    <h3>Recent Deployment Records</h3>
+
+    <p id="deploymentMessage">Fetching GitHub Actions history...</p>
+
+    <div style="overflow-x:auto;">
+        <table border="1" width="100%" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Workflow</th>
+                    <th>Commit ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody id="deploymentTable">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</section>
+    
+
+    <script>
+        function formatJSON() {
+            const input = document.getElementById("jsonInput").value;
+            const message = document.getElementById("jsonMessage");
+            const output = document.getElementById("jsonOutput");
+
+            try {
+                const parsed = JSON.parse(input);
+                output.textContent = JSON.stringify(parsed, null, 4);
+                message.textContent = "Valid JSON!";
+                message.style.color = "green";
+            } catch (error) {
+                output.textContent = "";
+                message.textContent = "Invalid JSON: " + error.message;
+                message.style.color = "red";
+            }
+        }
+
+        function clearJSON() {
+            document.getElementById("jsonInput").value = "";
+            document.getElementById("jsonOutput").textContent = "";
+            document.getElementById("jsonMessage").textContent = "";
+        }
+
+        const linuxCommands = {
+            ls: "Lists files and folders.",
+            pwd: "Displays the current working directory.",
+            mkdir: "Creates a new directory.",
+            cd: "Changes the current directory.",
+            chmod: "Changes file permissions.",
+            sudo: "Runs a command with administrator privileges.",
+            systemctl: "Manages system services.",
+            apt: "Installs and manages software packages."
+        };
+
+        function showLinuxCommand() {
+            const command = document.getElementById("linuxCommand").value;
+
+            document.getElementById("linuxDescription").textContent =
+                command ? command + " - " + linuxCommands[command] :
+                "Command explanation will appear here.";
+        }
+
+        function copyLinuxCommand() {
+            const command = document.getElementById("linuxCommand").value;
+
+            if (!command) {
+                alert("Please select a command first.");
+                return;
+            }
+
+            navigator.clipboard.writeText(command)
+                .then(() => alert("Command copied!"))
+                .catch(() => alert("Copy failed. Please copy it manually."));
+        }
+
+        const terraformCommands = {
+            "terraform init": "Initializes the Terraform working directory.",
+            "terraform validate": "Checks whether Terraform configuration is valid.",
+            "terraform plan": "Previews infrastructure changes.",
+            "terraform apply": "Applies infrastructure changes. This may create billable AWS resources.",
+            "terraform destroy": "Destroys managed infrastructure. Use with extreme care.",
+            "terraform output": "Displays Terraform output values."
+        };
+
+        function showTerraformCommand() {
+            const command = document.getElementById("terraformCommand").value;
+
+            document.getElementById("terraformDescription").textContent =
+                command ? command + " - " + terraformCommands[command] :
+                "Command explanation will appear here.";
+        }
+
+        function copyTerraformCommand() {
+            const command = document.getElementById("terraformCommand").value;
+
+            if (!command) {
+                alert("Please select a command first.");
+                return;
+            }
+
+            navigator.clipboard.writeText(command)
+                .then(() => alert("Command copied!"))
+                .catch(() => alert("Copy failed. Please copy it manually."));
+        }
+
+function calculateCIDR() {
+    const input = document.getElementById("cidrInput").value.trim();
+    const message = document.getElementById("cidrMessage");
+    const output = document.getElementById("cidrOutput");
+
+    const parts = input.split("/");
+
+    if (parts.length !== 2) {
+        message.textContent = "Enter CIDR in format: 192.168.1.0/24";
+        message.style.color = "red";
+        output.textContent = "";
+        return;
+    }
+
+    const ipParts = parts[0].split(".");
+    const prefix = Number(parts[1]);
+
+    if (
+        ipParts.length !== 4 ||
+        ipParts.some(part => !/^\d+$/.test(part) ||
+        Number(part) < 0 || Number(part) > 255) ||
+        !/^\d+$/.test(parts[1]) ||
+        prefix < 0 || prefix > 32
+    ) {
+        message.textContent = "Invalid IPv4 address or subnet prefix!";
+        message.style.color = "red";
+        output.textContent = "";
+        return;
+    }
+
+    const ipNumber = ipParts.reduce(
+        (result, part) => result * 256 + Number(part), 0
+    ) >>> 0;
+
+    const mask = prefix === 0
+        ? 0
+        : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+
+    const network = (ipNumber & mask) >>> 0;
+    const broadcast = (network | (~mask >>> 0)) >>> 0;
+
+    function toIP(number) {
+        return [
+            (number >>> 24) & 255,
+            (number >>> 16) & 255,
+            (number >>> 8) & 255,
+            number & 255
+        ].join(".");
+    }
+
+    const totalAddresses = Math.pow(2, 32 - prefix);
+
+    let usableHosts;
+    let firstIP;
+    let lastIP;
+
+    if (prefix <= 30) {
+        usableHosts = totalAddresses - 2;
+        firstIP = toIP(network + 1);
+        lastIP = toIP(broadcast - 1);
+    } else if (prefix === 31) {
+        usableHosts = 2;
+        firstIP = toIP(network);
+        lastIP = toIP(broadcast);
+    } else {
+        usableHosts = 1;
+        firstIP = toIP(network);
+        lastIP = toIP(network);
+    }
+
+    message.textContent = "Subnet calculated successfully!";
+    message.style.color = "green";
+
+    output.textContent =
+        "IP Address: " + parts[0] + "\n" +
+        "Subnet Prefix: /" + prefix + "\n" +
+        "Subnet Mask: " + toIP(mask) + "\n" +
+        "Network Address: " + toIP(network) + "\n" +
+        "Broadcast Address: " + toIP(broadcast) + "\n" +
+        "Total Addresses: " + totalAddresses + "\n" +
+        "Usable Hosts: " + usableHosts + "\n" +
+        "First Usable IP: " + firstIP + "\n" +
+        "Last Usable IP: " + lastIP;
+}
+
+function clearCIDR() {
+    document.getElementById("cidrInput").value = "";
+    document.getElementById("cidrMessage").textContent = "";
+    document.getElementById("cidrOutput").textContent = "";
+}
+
+const gitCommands = {
+    "git init": "Initializes a new Git repository.",
+    "git clone": "Copies an existing remote repository to your computer.",
+    "git status": "Displays the current repository status.",
+    "git add .": "Stages all changed files for the next commit.",
+    "git commit -m": "Saves staged changes with a commit message.",
+    "git push origin main": "Uploads local commits to the main branch on GitHub.",
+    "git pull origin main": "Downloads and integrates changes from the main branch.",
+    "git log": "Displays the repository commit history."
+};
+
+function showGitCommand() {
+    const command = document.getElementById("gitCommand").value;
+
+    document.getElementById("gitDescription").textContent =
+        command ? command + " - " + gitCommands[command] :
+        "Command explanation will appear here.";
+}
+
+function copyGitCommand() {
+    const command = document.getElementById("gitCommand").value;
+
+    if (!command) {
+        alert("Please select a Git command first.");
+        return;
+    }
+
+    navigator.clipboard.writeText(command)
+        .then(() => alert("Git command copied!"))
+        .catch(() => alert("Copy failed. Please copy it manually."));
+}
+
+function updateProgress() {
+    const checkboxes = document.querySelectorAll(
+        ".deployment-checklist input[type='checkbox']"
+    );
+
+    const completed = document.querySelectorAll(
+        ".deployment-checklist input[type='checkbox']:checked"
+    ).length;
+
+    const total = checkboxes.length;
+
+    document.getElementById("deploymentProgress").value = completed;
+
+    document.getElementById("progressText").textContent =
+        completed + " of " + total + " tasks completed";
+
+    if (completed === total) {
+        document.getElementById("progressText").textContent =
+            "All tasks completed! Deployment checklist is ready.";
+    }
+}
+
+
+
+
+async function loadDeployments() {
+    const table = document.getElementById("deploymentTable");
+    const message = document.getElementById("deploymentMessage");
+
+    message.textContent = "Loading GitHub deployment history...";
+    table.innerHTML = "";
+
+    const apiURL =
+        "https://api.github.com/repos/meeranimbargidevops-25/Automated-AWS-Deployment/actions/runs?per_page=20";
+
+    try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("GitHub API error: " + response.status);
+        }
+
+        const data = await response.json();
+        const runs = data.workflow_runs || [];
+
+        let successful = 0;
+        let failed = 0;
+
+        runs.forEach(function(run) {
+            const row = document.createElement("tr");
+
+            const status = run.status === "completed"
+                ? run.conclusion
+                : run.status;
+
+            if (run.conclusion === "success") {
+                successful++;
+            }
+
+            if (["failure", "timed_out"].includes(run.conclusion)) {
+                failed++;
+            }
+
+            const values = [
+                run.name,
+                run.head_sha.substring(0, 7),
+                new Date(run.created_at).toLocaleString(),
+                status || "Unknown"
+            ];
+
+            values.forEach(function(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const detailsCell = document.createElement("td");
+            const link = document.createElement("a");
+
+            link.href = run.html_url;
+            link.textContent = "View Run";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            detailsCell.appendChild(link);
+            row.appendChild(detailsCell);
+
+            table.appendChild(row);
+        });
+
+        document.getElementById("totalDeployments").textContent =
+            "Total Deployments: " + runs.length;
+
+        document.getElementById("successfulDeployments").textContent =
+            "Successful: " + successful;
+
+        document.getElementById("failedDeployments").textContent =
+            "Failed: " + failed;
+
+        message.textContent = runs.length
+            ? "GitHub deployment history loaded successfully!"
+            : "No workflow runs found.";
+
+    } catch (error) {
+        message.textContent =
+            "Unable to load GitHub history. Check your internet connection and repository visibility.";
+
+        console.error(error);
+    }
+}
+
+// Automatically load history when the page opens
+loadDeployments();
+
+    </script>
+
+</body>
+</html>
