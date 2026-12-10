@@ -13,6 +13,7 @@ on:
       - 'contact.html'
       - 'style.css'
       - 'devops-hero.png'
+      - 'tools.html'
       - '.github/workflows/deploy.yml'
 
   workflow_dispatch:
@@ -38,6 +39,7 @@ jobs:
           test -f contact.html
           test -f style.css
           test -f devops-hero.png
+          test -f tools.html
           echo "All website files found!"
 
       - name: Configure AWS credentials
@@ -57,7 +59,7 @@ jobs:
           WEB_DIR="/var/www/html"
           TEMP_DIR="/tmp/devops-site"
 
-          FILES="index.html about.html technologies.html workflow.html contact.html style.css devops-hero.png"
+          FILES="index.html about.html technologies.html workflow.html contact.html style.css devops-hero.png tools.html"
 
           sudo mkdir -p "$BACKUP_DIR" "$WEB_DIR"
           mkdir -p "$TEMP_DIR"
