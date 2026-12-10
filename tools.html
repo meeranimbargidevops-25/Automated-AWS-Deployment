@@ -270,11 +270,21 @@
                 return;
             }
 
-            navigator.clipboard.writeText(command)
-                .then(() => alert("Command copied!"))
-                .catch(() => alert("Copy failed. Please copy it manually."));
-        }
+           const textArea = document.createElement("textarea");
+textArea.value = command;
 
+document.body.appendChild(textArea);
+textArea.select();
+
+try {
+    document.execCommand("copy");
+    alert("Copied successfully!");
+} catch (error) {
+    alert("Copy failed. Please copy manually.");
+}
+
+document.body.removeChild(textArea);
+        }
         const terraformCommands = {
             "terraform init": "Initializes the Terraform working directory.",
             "terraform validate": "Checks whether Terraform configuration is valid.",
@@ -291,19 +301,28 @@
                 command ? command + " - " + terraformCommands[command] :
                 "Command explanation will appear here.";
         }
+function copyTerraformCommand() {
+    const command = document.getElementById("terraformCommand").value;
 
-        function copyTerraformCommand() {
-            const command = document.getElementById("terraformCommand").value;
+    if (!command) {
+        alert("Please select a command first.");
+        return;
+    }
 
-            if (!command) {
-                alert("Please select a command first.");
-                return;
-            }
+    const textArea = document.createElement("textarea");
+    textArea.value = command;
+    document.body.appendChild(textArea);
+    textArea.select();
 
-            navigator.clipboard.writeText(command)
-                .then(() => alert("Command copied!"))
-                .catch(() => alert("Copy failed. Please copy it manually."));
-        }
+    try {
+        const copied = document.execCommand("copy");
+        alert(copied ? "Terraform command copied!" : "Copy failed.");
+    } catch (error) {
+        alert("Copy failed. Please copy manually.");
+    }
+
+    document.body.removeChild(textArea);
+}
 
 function calculateCIDR() {
     const input = document.getElementById("cidrInput").value.trim();
@@ -423,11 +442,20 @@ function copyGitCommand() {
         return;
     }
 
-    navigator.clipboard.writeText(command)
-        .then(() => alert("Git command copied!"))
-        .catch(() => alert("Copy failed. Please copy it manually."));
-}
+    const textArea = document.createElement("textarea");
+    textArea.value = command;
+    document.body.appendChild(textArea);
+    textArea.select();
 
+    try {
+        const copied = document.execCommand("copy");
+        alert(copied ? "Git command copied!" : "Copy failed.");
+    } catch (error) {
+        alert("Copy failed. Please copy manually.");
+    }
+
+    document.body.removeChild(textArea);
+}
 function updateProgress() {
     const checkboxes = document.querySelectorAll(
         ".deployment-checklist input[type='checkbox']"
